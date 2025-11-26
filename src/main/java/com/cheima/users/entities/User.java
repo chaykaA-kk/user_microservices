@@ -1,9 +1,11 @@
 package com.cheima.users.entities;
+
 import java.util.List;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 @Data 
 @NoArgsConstructor 
 @AllArgsConstructor
@@ -17,7 +19,11 @@ public class User {
     private String username;
     
     private String password;
-    private Boolean enabled;
+    
+    @Column(unique = true)  // ⬅️ AJOUTEZ
+    private String email;    // ⬅️ AJOUTEZ
+    
+    private Boolean enabled; // ⬅️ AJOUTEZ
     
     @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinTable(
